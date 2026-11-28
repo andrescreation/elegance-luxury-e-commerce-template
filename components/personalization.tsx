@@ -41,12 +41,12 @@ export function Personalization() {
                   Add your initials or a meaningful message. Our master engravers 
                   craft each mark with precision and artistry.
                 </p>
-                <button
-                  type="button"
+                <a
+                  href="mailto:andrescreation1@gmail.com"
                   className="inline-flex items-center text-sm tracking-[0.2em] uppercase hover:text-accent transition-colors duration-300"
                 >
                   Learn More <span className="ml-2">→</span>
-                </button>
+                </a>
               </div>
             </div>
           </div>
@@ -61,12 +61,12 @@ export function Personalization() {
               Meet with our specialists for personalized guidance on materials, 
               design, and customization options.
             </p>
-            <button
-              type="button"
+            <a
+              href="mailto:andrescreation1@gmail.com"
               className="inline-flex items-center text-sm tracking-[0.15em] uppercase hover:text-accent transition-colors duration-300 pt-2"
             >
               Book Appointment
-            </button>
+            </a>
           </div>
 
           <div className="bg-accent text-accent-foreground p-8 lg:p-10 space-y-6" style={{ boxShadow: "rgba(14, 63, 126, 0.04) 0px 0px 0px 1px, rgba(42, 51, 69, 0.04) 0px 1px 1px -0.5px, rgba(42, 51, 70, 0.04) 0px 3px 3px -1.5px, rgba(42, 51, 70, 0.04) 0px 6px 6px -3px, rgba(14, 63, 126, 0.04) 0px 12px 12px -6px, rgba(14, 63, 126, 0.04) 0px 24px 24px -12px" }}>
@@ -78,12 +78,12 @@ export function Personalization() {
               Commission a one-of-a-kind piece designed exclusively for you. 
               From concept to completion in 12-16 weeks.
             </p>
-            <button
-              type="button"
+            <a
+              href="mailto:andrescreation1@gmail.com"
               className="inline-flex items-center text-sm tracking-[0.15em] uppercase hover:opacity-80 transition-opacity duration-300 pt-2"
             >
               Start Your Project
-            </button>
+            </a>
           </div>
 
           {/* Image Card */}

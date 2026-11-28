@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Mail } from "lucide-react";
 
 export function Footer() {
   return (
@@ -19,9 +20,23 @@ export function Footer() {
               </h2>
             </Link>
             <p className="text-primary-foreground/70 text-sm leading-relaxed max-w-xs">
-              Since 1847, we create exceptional pieces that celebrate
-              timeless elegance and artisanal craftsmanship.
+              Founded & curated by Andre. Since 1847, we create exceptional pieces
+              that celebrate timeless elegance and artisanal craftsmanship.
             </p>
+
+            {/* Direct Contact Email */}
+            <div className="pt-2">
+              <p className="text-xs tracking-[0.2em] uppercase text-primary-foreground/50 mb-2">
+                Client Services & Inquiries
+              </p>
+              <a
+                href="mailto:andrescreation1@gmail.com"
+                className="inline-flex items-center gap-2 text-sm text-accent hover:text-primary-foreground transition-colors duration-300"
+              >
+                <Mail className="w-4 h-4" />
+                <span>andrescreation1@gmail.com</span>
+              </a>
+            </div>
 
             {/* Social */}
             <div className="flex gap-4">
@@ -66,29 +81,29 @@ export function Footer() {
             <h3 className="text-sm tracking-[0.2em] uppercase">Collections</h3>
             <ul className="space-y-3 text-sm text-primary-foreground/70">
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#collections" className="hover:text-primary-foreground transition-colors duration-300">
                   Haute Couture
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#collections" className="hover:text-primary-foreground transition-colors duration-300">
                   Fine Jewelry
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#collections" className="hover:text-primary-foreground transition-colors duration-300">
                   Leather Goods
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#collections" className="hover:text-primary-foreground transition-colors duration-300">
                   Fragrances
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#collections" className="hover:text-primary-foreground transition-colors duration-300">
                   Accessories
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -97,29 +112,29 @@ export function Footer() {
             <h3 className="text-sm tracking-[0.2em] uppercase">The House</h3>
             <ul className="space-y-3 text-sm text-primary-foreground/70">
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#heritage" className="hover:text-primary-foreground transition-colors duration-300">
                   Our Story
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#heritage" className="hover:text-primary-foreground transition-colors duration-300">
                   Craftsmanship
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#services" className="hover:text-primary-foreground transition-colors duration-300">
                   Commitments
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="mailto:andrescreation1@gmail.com" className="hover:text-primary-foreground transition-colors duration-300">
                   Careers
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#journal" className="hover:text-primary-foreground transition-colors duration-300">
                   Press
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -128,29 +143,29 @@ export function Footer() {
             <h3 className="text-sm tracking-[0.2em] uppercase">Support</h3>
             <ul className="space-y-3 text-sm text-primary-foreground/70">
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="mailto:andrescreation1@gmail.com" className="hover:text-primary-foreground transition-colors duration-300">
                   Contact Us
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#services" className="hover:text-primary-foreground transition-colors duration-300">
                   FAQ
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#services" className="hover:text-primary-foreground transition-colors duration-300">
                   Shipping & Returns
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="#services" className="hover:text-primary-foreground transition-colors duration-300">
                   Care Guide
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+                <a href="mailto:andrescreation1@gmail.com" className="hover:text-primary-foreground transition-colors duration-300">
                   Book Appointment
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -158,17 +173,17 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div className="py-6 border-t border-primary-foreground/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-primary-foreground/50">
-          <p>© 2026 Maison Elegance. All rights reserved.</p>
+          <p>© 2026 Maison Elegance — Designed & Curated by Andre (<a href="mailto:andrescreation1@gmail.com" className="underline hover:text-primary-foreground">andrescreation1@gmail.com</a>). All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-6">
-            <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+            <a href="#contact" className="hover:text-primary-foreground transition-colors duration-300">
               Legal Notice
-            </Link>
-            <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+            </a>
+            <a href="#contact" className="hover:text-primary-foreground transition-colors duration-300">
               Privacy Policy
-            </Link>
-            <Link href="#" className="hover:text-primary-foreground transition-colors duration-300">
+            </a>
+            <a href="#contact" className="hover:text-primary-foreground transition-colors duration-300">
               Cookies
-            </Link>
+            </a>
           </div>
         </div>
       </div>

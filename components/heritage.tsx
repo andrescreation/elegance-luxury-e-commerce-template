@@ -82,7 +82,7 @@ export function Heritage() {
                   "Excellence is not an act, but a habit."
                 </p>
                 <p className="text-accent-foreground/70 text-sm mt-3">
-                  — Henri Maison, Founder
+                  — Andre, Founder & Creative Director
                 </p>
               </div>
             </div>
