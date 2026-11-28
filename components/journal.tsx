@@ -25,13 +25,13 @@ const articles = [
   },
   {
     id: 3,
-    title: "Meet Marie Deschamps, Our Creative Director",
+    title: "Meet Andre, Our Founder & Creative Director",
     category: "Portraits",
     date: "Jan 5, 2026",
     image:
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Portrait%20Directrice%20Cr_ative-1QPQ0NqF2EBtjhlFqoPIoynq4lN3SI.png",
     excerpt:
-      "An exclusive interview about her vision for fashion and the future of the house.",
+      "An exclusive interview with Andre about his vision for timeless luxury and the future of the house.",
   },
 ];
 

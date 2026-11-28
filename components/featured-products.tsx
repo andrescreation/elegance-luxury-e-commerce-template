@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, ShoppingBag } from "lucide-react";
+import { Heart, ShoppingBag, Check } from "lucide-react";
 
 const products = [
   {
@@ -42,14 +42,43 @@ const products = [
   },
 ];
 
+const categories = ["All", "Leather Goods", "Fine Jewelry", "Haute Couture", "Fragrances"];
+
 export function FeaturedProducts() {
   const [hoveredId, setHoveredId] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string>("All");
+  const [favorites, setFavorites] = useState<number[]>([]);
+  const [addedId, setAddedId] = useState<number | null>(null);
+
+  const filteredProducts =
+    activeCategory === "All"
+      ? products
+      : products.filter((product) => product.category === activeCategory);
+
+  const toggleFavorite = (id: number) => {
+    setFavorites((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  };
+
+  const handleAdd = (product: (typeof products)[number]) => {
+    window.dispatchEvent(
+      new CustomEvent("maison:add-to-cart", {
+        detail: {
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          price: product.price,
+        },
+      })
+    );
+    setAddedId(product.id);
+    setTimeout(() => setAddedId(null), 1500);
+  };
 
   return (
     <section id="selection" className="py-24 md:py-32">
       <div className="max-w-[1800px] mx-auto px-6 md:px-12">
         {/* Header with offset */}
-        <div className="mb-16 md:mb-24">
+        <div className="mb-12 md:mb-16">
           <div className="grid md:grid-cols-2 gap-8 items-end">
             <div className="space-y-4">
               <p className="text-sm tracking-[0.3em] uppercase text-muted-foreground">
@@ -65,79 +94,116 @@ export function FeaturedProducts() {
               perpetuated by our master artisans.
             </p>
           </div>
+
+          {/* Collection Category Filters */}
+          <div className="flex flex-wrap gap-3 mt-10" role="tablist" aria-label="Filter products by collection">
+            {categories.map((category) => (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={activeCategory === category}
+                onClick={() => setActiveCategory(category)}
+                className={`px-5 py-2.5 text-xs tracking-[0.2em] uppercase border transition-all duration-300 ${
+                  activeCategory === category
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-transparent text-foreground border-border hover:border-primary"
+                }`}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Products grid with offset */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {products.map((product, index) => (
-            <div
-              key={product.id}
-              className={`group ${index % 2 === 1 ? "md:mt-12" : ""}`}
-              onMouseEnter={() => setHoveredId(product.id)}
-              onMouseLeave={() => setHoveredId(null)}
-            >
-              <div className="relative overflow-hidden mb-4">
-                {/* Image */}
-                <div className="aspect-[5/6] bg-secondary overflow-hidden">
-                  <img
-                    src={product.image || "/placeholder.svg"}
-                    alt={product.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+          {filteredProducts.map((product, index) => {
+            const isFav = favorites.includes(product.id);
+            const isAdded = addedId === product.id;
+            return (
+              <div
+                key={product.id}
+                className={`group ${index % 2 === 1 ? "md:mt-12" : ""}`}
+                onMouseEnter={() => setHoveredId(product.id)}
+                onMouseLeave={() => setHoveredId(null)}
+              >
+                <div className="relative overflow-hidden mb-4">
+                  {/* Image */}
+                  <div className="aspect-[5/6] bg-secondary overflow-hidden">
+                    <img
+                      src={product.image || "/placeholder.svg"}
+                      alt={product.name}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Badges */}
+                  {product.isNew && (
+                    <span className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 text-[10px] tracking-[0.2em] uppercase">
+                      New
+                    </span>
+                  )}
+
+                  {/* Quick actions */}
+                  <div
+                    className={`absolute inset-x-4 bottom-4 flex gap-2 transition-all duration-300 ${
+                      hoveredId === product.id
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-100 sm:opacity-0 sm:translate-y-4 group-focus-within:opacity-100 group-focus-within:translate-y-0"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleAdd(product)}
+                      className="flex-1 bg-background/90 backdrop-blur-sm py-3 flex items-center justify-center gap-2 text-sm tracking-[0.1em] uppercase hover:bg-background transition-colors duration-200 min-h-11"
+                    >
+                      {isAdded ? (
+                        <>
+                          <Check className="w-4 h-4 text-accent" />
+                          Added
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag className="w-4 h-4" />
+                          Add
+                        </>
+                      )}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => toggleFavorite(product.id)}
+                      className="w-11 h-11 bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors duration-200"
+                      aria-label="Add to favorites"
+                      aria-pressed={isFav}
+                    >
+                      <Heart className={`w-4 h-4 ${isFav ? "fill-accent text-accent" : ""}`} />
+                    </button>
+                  </div>
                 </div>
 
-                {/* Badges */}
-                {product.isNew && (
-                  <span className="absolute top-4 left-4 bg-accent text-accent-foreground px-3 py-1 text-[10px] tracking-[0.2em] uppercase">
-                    New
-                  </span>
-                )}
-
-                {/* Quick actions */}
-                <div
-                  className={`absolute inset-x-4 bottom-4 flex gap-2 transition-all duration-300 ${
-                    hoveredId === product.id
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-4"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    className="flex-1 bg-background/90 backdrop-blur-sm py-3 flex items-center justify-center gap-2 text-sm tracking-[0.1em] uppercase hover:bg-background transition-colors duration-200 min-h-11"
-                  >
-                    <ShoppingBag className="w-4 h-4" />
-                    Add
-                  </button>
-                  <button
-                    type="button"
-                    className="w-11 h-11 bg-background/90 backdrop-blur-sm flex items-center justify-center hover:bg-background transition-colors duration-200"
-                    aria-label="Add to favorites"
-                  >
-                    <Heart className="w-4 h-4" />
-                  </button>
+                {/* Info */}
+                <div className="space-y-1">
+                  <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
+                    {product.category}
+                  </p>
+                  <h3 className="font-serif text-xl group-hover:text-accent transition-colors duration-300">
+                    {product.name}
+                  </h3>
+                  <p className="text-lg">
+                    ${product.price.toLocaleString("en-US")}
+                  </p>
                 </div>
               </div>
-
-              {/* Info */}
-              <div className="space-y-1">
-                <p className="text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
-                  {product.category}
-                </p>
-                <h3 className="font-serif text-xl group-hover:text-accent transition-colors duration-300">
-                  {product.name}
-                </h3>
-                <p className="text-lg">
-                  ${product.price.toLocaleString("en-US")}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* CTA */}
         <div className="mt-16 text-center">
           <button
             type="button"
+            onClick={() => setActiveCategory("All")}
             className="inline-flex items-center justify-center border border-primary text-primary px-10 py-4 text-sm tracking-[0.2em] uppercase min-h-12 hover:bg-primary hover:text-primary-foreground transition-all duration-300"
           >
             View Full Collection

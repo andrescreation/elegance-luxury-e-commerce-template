@@ -102,13 +102,13 @@ export function Boutiques() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
+                <a
+                  href="mailto:andrescreation1@gmail.com"
                   className="inline-flex items-center text-sm tracking-[0.15em] uppercase hover:text-accent transition-colors duration-300 pt-2"
                 >
                   Book Appointment
                   <span className="ml-2">→</span>
-                </button>
+                </a>
               </div>
             </div>
           ))}

@@ -95,6 +95,7 @@ export function Hero() {
               >
                 <button
                   type="button"
+                  onClick={() => document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" })}
                   className="group inline-flex items-center justify-center gap-3 bg-white text-[#1a1a1a] px-10 py-5 text-sm tracking-[0.25em] uppercase min-h-12 hover:bg-[#c9a962] hover:text-[#1a1a1a] transition-all duration-500"
                 >
                   Explore the Collection
@@ -102,6 +103,7 @@ export function Hero() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => document.getElementById("heritage")?.scrollIntoView({ behavior: "smooth" })}
                   className="inline-flex items-center justify-center gap-3 border border-white/30 text-white px-10 py-5 text-sm tracking-[0.25em] uppercase min-h-12 hover:border-white hover:bg-white/10 transition-all duration-500 backdrop-blur-sm"
                 >
                   Our Heritage
